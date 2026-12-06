@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ERP Bio Peptides COA library — browse published batch testing report images.">
+<meta name="theme-color" content="#10263d">
+<title>COA Library | ERP Bio Peptides</title>
+<style>
+:root{--navy:#10263d;--teal:#2d8c88;--ink:#172b3d;--muted:#687b8d;--line:#dce5eb;--paper:#f4f7f9}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.12em;color:var(--navy)}.brandmark{width:38px;height:38px}
+.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.14em}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:11px 17px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:0;cursor:pointer}
+main{padding:62px 0 78px}.kicker{color:var(--teal);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h1{font:400 clamp(36px,5vw,54px)/1.1 Georgia,serif;color:var(--navy);margin:12px 0}
+.intro{max-width:760px;color:var(--muted);margin-bottom:28px}
+.notice{background:#e8f4f2;border-left:3px solid var(--teal);padding:14px 17px;color:#315b59;font-size:13px;margin:24px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);padding:15px;display:flex;flex-direction:column;gap:9px}
+.preview{height:230px;background:#edf1f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.preview img{width:100%;height:100%;object-fit:contain}
+.card h2{font:400 22px Georgia,serif;color:var(--navy);margin:2px 0}
+.meta{font-size:12px;color:var(--muted)}.card button{margin-top:auto;align-self:flex-start}
+footer{background:#091a29;color:#c5d1da;padding:26px 0;font-size:12px}
+.modal{display:none;position:fixed;inset:0;z-index:99;background:#071522ed;padding:24px;align-items:center;justify-content:center}
+.modal.open{display:flex}.modal-inner{width:min(980px,100%);height:min(92vh,1100px);display:flex;flex-direction:column;gap:12px}
+.modal-bar{display:flex;align-items:center;justify-content:space-between;color:#fff}
+.modal-bar button{background:#fff;color:var(--navy);border:0;padding:9px 14px;cursor:pointer;font-weight:700}
+.modal img{width:100%;height:calc(100% - 42px);object-fit:contain;background:#fff}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.preview{height:260px}.nav{height:68px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="index.html"><svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#10263d"/><path d="M11 11h19a7 7 0 0 1 0 14H11zm0 14h20a7 7 0 0 1 0 14H11z" fill="none" stroke="#57b9ad" stroke-width="3.4"/></svg><span>ERP BIO PEPTIDES<small>GLOBAL RESEARCH SUPPLY</small></span></a>
+<a class="btn" href="index.html#enquiry">Business enquiry</a>
+</div></header>
+<main class="wrap">
+<div class="kicker">Quality documentation</div><h1>Certificate of Analysis Library</h1>
+<p class="intro">Browse the published report images below. Select a report to view it on this page without navigating away from erpbiopeptides.com.</p>
+<div class="notice"><strong>Report provenance:</strong> These report images are reproduced from the COA library associated with ERP Peptide under the authorization you confirmed. The reports display Janoshik laboratory branding and their own sample and batch identifiers. A report refers only to the tested sample; it is not a guarantee for every current or future batch. Please confirm the matching report for the specific material before relying on it.</div>
+<div class="grid">
+<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt20.png" alt="Reta test report preview"></div><h2>Reta / Retatrutide</h2><div class="meta">Sample: ERP RT20 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(0)">View report</button></article>
+<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-mots-c.png" alt="MOTS-C test report preview"></div><h2>MOTS-C</h2><div class="meta">Sample: ERP MOTS-40 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(1)">View report</button></article>
+<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-ghk-cu.png" alt="GHK-CU test report preview"></div><h2>GHK-CU</h2><div class="meta">Sample: ERP GHK-100 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(2)">View report</button></article>
+<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-bpc157.png" alt="BPC157 test report preview"></div><h2>BPC157</h2><div class="meta">Sample: ERP BP10 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(3)">View report</button></article>
+<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-tr15.png" alt="Tirzepatide test report preview"></div><h2>Tirzepatide</h2><div class="meta">Sample: ERP T15 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(4)">View report</button></article>
+<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-klow.png" alt="KLOW test report preview"></div><h2>KLOW</h2><div class="meta">Sample: ERP KLOW-80 · Batch: 635966 · Analysis: 30 Sep 2025</div><button class="btn" onclick="showReport(5)">View report</button></article>
+</div>
+<p class="meta" style="margin-top:22px">Only the six report images currently identified from the linked COA pages are shown here. Additional reports can be added as their individual source records are confirmed.</p>
+</main>
+<footer><div class="wrap">© 2026 ERP Peptide · Research use only. Not for human or veterinary consumption or clinical use.</div></footer>
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-label="COA report viewer" onclick="if(event.target===this)hideReport()"><div class="modal-inner"><div class="modal-bar"><strong id="reportTitle">COA Report</strong><button onclick="hideReport()">Close ×</button></div><img id="reportImage" alt="Selected certificate of analysis"></div></div>
+<script>
+const reports=[
+["Reta / Retatrutide","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt20.png"],
+["MOTS-C","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-mots-c.png"],
+["GHK-CU","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-ghk-cu.png"],
+["BPC157","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-bpc157.png"],
+["Tirzepatide","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-tr15.png"],
+["KLOW","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-klow.png"]
+];
+function showReport(i){document.getElementById('reportTitle').textContent=reports[i][0];document.getElementById('reportImage').src=reports[i][1];document.getElementById('reportModal').classList.add('open');document.body.style.overflow='hidden'}
+function hideReport(){document.getElementById('reportModal').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideReport()});
+</script>
+</body></html>
