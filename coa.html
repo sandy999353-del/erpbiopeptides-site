@@ -10,8 +10,8 @@
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,Arial,sans-serif;color:var(--ink);background:var(--paper)}
 a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
 header{background:#fff;border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.12em;color:var(--navy)}.brandmark{width:46px;height:46px;filter:drop-shadow(0 3px 5px #10263d18)}
-.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.14em}
+.brand{display:flex;align-items:center;gap:12px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:800;letter-spacing:.055em;color:var(--navy);white-space:nowrap}.brandmark{width:45px;height:45px;flex:none}
+.brand small{display:block;margin-top:3px;font-size:8px;font-weight:650;color:#718392;letter-spacing:.22em}
 .btn{display:inline-block;background:var(--teal);color:#fff;padding:11px 17px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:0;cursor:pointer}
 main{padding:62px 0 78px}.kicker{color:var(--teal);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
 h1{font:400 clamp(36px,5vw,54px)/1.1 Georgia,serif;color:var(--navy);margin:12px 0}
@@ -36,11 +36,17 @@ footer{background:#091a29;color:#c5d1da;padding:26px 0;font-size:12px}
 .modal img{width:100%;height:calc(100% - 42px);object-fit:contain;background:#fff}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.grid{grid-template-columns:1fr}.preview{height:260px}.nav{height:68px}}
+
+/* ERP COA page brand alignment */
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+.btn{background:#168d87;border-radius:3px;font-weight:750;letter-spacing:.11em}
+h1{font:750 clamp(36px,5vw,56px)/1.05 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em}
+.card{border-radius:3px;box-shadow:0 8px 26px rgba(11,29,48,.035)}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="index.html"><svg class="brandmark" viewBox="0 0 64 64" role="img" aria-label="ERP monogram logo"><rect x="4" y="4" width="56" height="56" rx="14" fill="#10263d"/><path d="M42 16H23a7 7 0 0 0-7 7v18a7 7 0 0 0 7 7h19" fill="none" stroke="#e8f0f3" stroke-width="3.2" stroke-linecap="square"/><path d="M16 32h24" fill="none" stroke="#59b9ae" stroke-width="3.2" stroke-linecap="square"/><circle cx="44" cy="48" r="3.2" fill="#59b9ae"/></svg><span>ERP BIO PEPTIDES<small>RESEARCH PEPTIDE SUPPLY</small></span></a>
+<a class="brand" href="index.html"><svg class="brandmark" viewBox="0 0 64 64" role="img" aria-label="ERP geometric monogram"><path d="M32 3.8 56.5 18v28L32 60.2 7.5 46V18L32 3.8Z" fill="#10263d"/><path d="M42 19H25a7 7 0 0 0-7 7v12a7 7 0 0 0 7 7h17M18 32h22" fill="none" stroke="#f2f7f8" stroke-width="3.3" stroke-linecap="square"/><path d="M42 45h5" stroke="#57c2b4" stroke-width="3.5" stroke-linecap="round"/><circle cx="47" cy="45" r="2.7" fill="#57c2b4"/></svg><span>ERP BIOPEPTIDES<small>RESEARCH PEPTIDE SUPPLY</small></span></a>
 <a class="btn" href="index.html#enquiry">Business enquiry</a>
 </div></header>
 <main class="wrap">
