@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ERP Bio Peptides COA library — browse published batch testing report images.">
+<meta name="description" content="ERP Bio Peptides COA library — browse published report images and batch details.">
 <meta name="theme-color" content="#10263d">
 <title>COA Library | ERP Bio Peptides</title>
 <style>
@@ -17,12 +17,17 @@ main{padding:62px 0 78px}.kicker{color:var(--teal);font-size:11px;letter-spacing
 h1{font:400 clamp(36px,5vw,54px)/1.1 Georgia,serif;color:var(--navy);margin:12px 0}
 .intro{max-width:760px;color:var(--muted);margin-bottom:28px}
 .notice{background:#e8f4f2;border-left:3px solid var(--teal);padding:14px 17px;color:#315b59;font-size:13px;margin:24px 0 30px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.tools input,.tools select{border:1px solid var(--line);background:white;padding:12px 14px;font:inherit;color:var(--ink);min-width:210px}
+.group-title{font:400 27px Georgia,serif;color:var(--navy);margin:36px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:#fff;border:1px solid var(--line);padding:15px;display:flex;flex-direction:column;gap:9px}
-.preview{height:230px;background:#edf1f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.preview{height:250px;background:#edf1f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .preview img{width:100%;height:100%;object-fit:contain}
 .card h2{font:400 22px Georgia,serif;color:var(--navy);margin:2px 0}
 .meta{font-size:12px;color:var(--muted)}.card button{margin-top:auto;align-self:flex-start}
+.tag{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#246a66;background:#e8f4f2;padding:4px 7px;width:max-content}
+.community{border-color:#d9cbb3}.community .tag{background:#f5efe5;color:#7b5b2e}
+.empty{display:none;padding:28px;background:white;color:var(--muted);text-align:center}
 footer{background:#091a29;color:#c5d1da;padding:26px 0;font-size:12px}
 .modal{display:none;position:fixed;inset:0;z-index:99;background:#071522ed;padding:24px;align-items:center;justify-content:center}
 .modal.open{display:flex}.modal-inner{width:min(980px,100%);height:min(92vh,1100px);display:flex;flex-direction:column;gap:12px}
@@ -40,31 +45,35 @@ footer{background:#091a29;color:#c5d1da;padding:26px 0;font-size:12px}
 </div></header>
 <main class="wrap">
 <div class="kicker">Quality documentation</div><h1>Certificate of Analysis Library</h1>
-<p class="intro">Browse the published report images below. Select a report to view it on this page without navigating away from erpbiopeptides.com.</p>
-<div class="notice"><strong>Report provenance:</strong> These report images are reproduced from the COA library associated with ERP Peptide under the authorization you confirmed. The reports display Janoshik laboratory branding and their own sample and batch identifiers. A report refers only to the tested sample; it is not a guarantee for every current or future batch. Please confirm the matching report for the specific material before relying on it.</div>
-<div class="grid">
-<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt20.png" alt="Reta test report preview"></div><h2>Reta / Retatrutide</h2><div class="meta">Sample: ERP RT20 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(0)">View report</button></article>
-<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-mots-c.png" alt="MOTS-C test report preview"></div><h2>MOTS-C</h2><div class="meta">Sample: ERP MOTS-40 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(1)">View report</button></article>
-<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-ghk-cu.png" alt="GHK-CU test report preview"></div><h2>GHK-CU</h2><div class="meta">Sample: ERP GHK-100 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(2)">View report</button></article>
-<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-bpc157.png" alt="BPC157 test report preview"></div><h2>BPC157</h2><div class="meta">Sample: ERP BP10 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(3)">View report</button></article>
-<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-tr15.png" alt="Tirzepatide test report preview"></div><h2>Tirzepatide</h2><div class="meta">Sample: ERP T15 · Batch: 635966 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport(4)">View report</button></article>
-<article class="card"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-klow.png" alt="KLOW test report preview"></div><h2>KLOW</h2><div class="meta">Sample: ERP KLOW-80 · Batch: 635966 · Analysis: 30 Sep 2025</div><button class="btn" onclick="showReport(5)">View report</button></article>
+<p class="intro">Browse report images and the sample identifiers shown on each certificate. Select any report to enlarge it here on erpbiopeptides.com.</p>
+<div class="notice"><strong>Important report note:</strong> Each certificate applies only to the specific sample and batch printed on that report. It does not certify other batches or guarantee current inventory. Check the product, sample ID, batch, analysis date and laboratory verification details before relying on a report. Historical reports are not a substitute for current batch-specific documentation.</div>
+<div class="tools"><input id="search" type="search" placeholder="Search product, sample or batch…" aria-label="Search COA reports"><select id="category" aria-label="Filter report type"><option value="all">All report types</option><option value="erp">ERP sample reports</option><option value="community">Third-party / community report</option></select></div>
+<h2 class="group-title">ERP sample reports</h2>
+<div class="grid" id="erpGrid">
+<article class="card" data-type="erp" data-search="reta retatrutide rt20 635966 task 81056"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt20.png" alt="Reta RT20 test report"></div><span class="tag">ERP sample report</span><h2>Reta / Retatrutide</h2><div class="meta">Sample: ERP RT20 · Batch: 635966</div><div class="meta">Task #81056 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('Reta / Retatrutide — ERP RT20','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt20.png')">View report</button></article>
+<article class="card" data-type="erp" data-search="mots-c mots 40 635966 task 81070"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-mots-c.png" alt="MOTS-C test report"></div><span class="tag">ERP sample report</span><h2>MOTS-C</h2><div class="meta">Sample: ERP MOTS-40 · Batch: 635966</div><div class="meta">Task #81070 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('MOTS-C — ERP MOTS-40','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-mots-c.png')">View report</button></article>
+<article class="card" data-type="erp" data-search="ghk-cu ghk 100 635966 task 81067"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-ghk-cu.png" alt="GHK-CU test report"></div><span class="tag">ERP sample report</span><h2>GHK-CU</h2><div class="meta">Sample: ERP GHK-100 · Batch: 635966</div><div class="meta">Task #81067 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('GHK-CU — ERP GHK-100','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-ghk-cu.png')">View report</button></article>
+<article class="card" data-type="erp" data-search="bpc157 bpc bp10 635966 task 81063"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-bpc157.png" alt="BPC157 test report"></div><span class="tag">ERP sample report</span><h2>BPC157</h2><div class="meta">Sample: ERP BP10 · Batch: 635966</div><div class="meta">Task #81063 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('BPC157 — ERP BP10','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-bpc157.png')">View report</button></article>
+<article class="card" data-type="erp" data-search="tirzepatide tirz t15 635966 task 81058"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-tr15.png" alt="Tirzepatide T15 test report"></div><span class="tag">ERP sample report</span><h2>Tirzepatide</h2><div class="meta">Sample: ERP T15 · Batch: 635966</div><div class="meta">Task #81058 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('Tirzepatide — ERP T15','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-tr15.png')">View report</button></article>
+<article class="card" data-type="erp" data-search="klow klow 80 635966 task 81068 ghk bpc tb500"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-klow.png" alt="KLOW test report"></div><span class="tag">ERP sample report</span><h2>KLOW</h2><div class="meta">Sample: ERP KLOW-80 · Batch: 635966</div><div class="meta">Task #81068 · Analysis: 30 Sep 2025</div><button class="btn" onclick="showReport('KLOW — ERP KLOW-80','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-klow.png')">View report</button></article>
+<article class="card" data-type="erp" data-search="reta retatrutide rt30 635966 task 81057"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt30.png" alt="Reta RT30 test report"></div><span class="tag">ERP sample report</span><h2>Reta / Retatrutide</h2><div class="meta">Sample: ERP RT30 · Batch: 635966</div><div class="meta">Task #81057 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('Reta / Retatrutide — ERP RT30','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt30.png')">View report</button></article>
+<article class="card" data-type="erp" data-search="tirzepatide tirz t60 635966 task 81062"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-tr60.png" alt="Tirzepatide T60 test report"></div><span class="tag">ERP sample report</span><h2>Tirzepatide</h2><div class="meta">Sample: ERP T60 · Batch: 635966</div><div class="meta">Task #81062 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('Tirzepatide — ERP T60','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-tr60.png')">View report</button></article>
+<article class="card" data-type="erp" data-search="reta retatrutide rt10 635966 task 81055"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt10.png" alt="Reta RT10 test report"></div><span class="tag">ERP sample report</span><h2>Reta / Retatrutide</h2><div class="meta">Sample: ERP RT10 · Batch: 635966</div><div class="meta">Task #81055 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('Reta / Retatrutide — ERP RT10','https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt10.png')">View report</button></article>
 </div>
-<p class="meta" style="margin-top:22px">Only the six report images currently identified from the linked COA pages are shown here. Additional reports can be added as their individual source records are confirmed.</p>
+<h2 class="group-title" id="communityHeading">Third-party / community report</h2>
+<div class="grid" id="communityGrid">
+<article class="card community" data-type="community" data-search="tesamorelin tesa prime peptides 2082025tm"><div class="preview"><img loading="lazy" src="https://erppeptide.shop/catalog/Tesa-10-March-Test.png" alt="Tesamorelin report submitted under Prime Peptides"></div><span class="tag">Third-party report · Prime Peptides</span><h2>Tesamorelin 10mg</h2><div class="meta">Client: Prime Peptides · Sample: Tesamorelin 10mg</div><div class="meta">Batch: 2082025TM · Analysis: 18 Mar 2025</div><button class="btn" onclick="showReport('Third-party report — Tesamorelin 10mg (Prime Peptides)','https://erppeptide.shop/catalog/Tesa-10-March-Test.png')">View report</button></article>
+</div>
+<div class="empty" id="empty">No matching reports found.</div>
+<p class="meta" style="margin-top:24px">The source testing library lists four pages of entries, including repeated links to the same certificate images. This page displays the distinct report images identified, rather than duplicating identical reports. The Tesamorelin report is separated because its certificate names Prime Peptides as the client and is not an ERP sample report.</p>
 </main>
-<footer><div class="wrap">© 2026 ERP Peptide · Research use only. Not for human or veterinary consumption or clinical use.</div></footer>
+<footer><div class="wrap">© 2026 ERP Bio Peptides · Research use only. Not for human or veterinary consumption or clinical use.</div></footer>
 <div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-label="COA report viewer" onclick="if(event.target===this)hideReport()"><div class="modal-inner"><div class="modal-bar"><strong id="reportTitle">COA Report</strong><button onclick="hideReport()">Close ×</button></div><img id="reportImage" alt="Selected certificate of analysis"></div></div>
 <script>
-const reports=[
-["Reta / Retatrutide","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-rt20.png"],
-["MOTS-C","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-mots-c.png"],
-["GHK-CU","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-ghk-cu.png"],
-["BPC157","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-bpc157.png"],
-["Tirzepatide","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-tr15.png"],
-["KLOW","https://erppeptide.shop/catalog/%E6%B5%8B%E8%AF%95%E8%AF%81%E4%B9%A6/Test-klow.png"]
-];
-function showReport(i){document.getElementById('reportTitle').textContent=reports[i][0];document.getElementById('reportImage').src=reports[i][1];document.getElementById('reportModal').classList.add('open');document.body.style.overflow='hidden'}
-function hideReport(){document.getElementById('reportModal').classList.remove('open');document.body.style.overflow=''}
+function showReport(title,src){document.getElementById('reportTitle').textContent=title;document.getElementById('reportImage').src=src;document.getElementById('reportModal').classList.add('open');document.body.style.overflow='hidden'}
+function hideReport(){document.getElementById('reportModal').classList.remove('open');document.getElementById('reportImage').src='';document.body.style.overflow=''}
+function filterReports(){const q=document.getElementById('search').value.toLowerCase().trim(),type=document.getElementById('category').value;let shown=0;document.querySelectorAll('.card').forEach(card=>{const ok=(type==='all'||card.dataset.type===type)&&(!q||card.dataset.search.includes(q));card.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block';document.getElementById('erpGrid').style.display=(type==='community')?'none':'grid';document.getElementById('communityGrid').style.display=(type==='erp')?'none':'grid';document.getElementById('communityHeading').style.display=(type==='erp')?'none':''}
+document.getElementById('search').addEventListener('input',filterReports);document.getElementById('category').addEventListener('change',filterReports);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideReport()});
 </script>
 </body></html>
