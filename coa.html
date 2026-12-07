@@ -42,6 +42,8 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
 .btn{background:#168d87;border-radius:3px;font-weight:750;letter-spacing:.11em}
 h1{font:750 clamp(36px,5vw,56px)/1.05 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em}
 .card{border-radius:3px;box-shadow:0 8px 26px rgba(11,29,48,.035)}
+
+.pdf-card .btn{align-self:flex-start;margin-top:auto}.pdf-card{min-height:142px}
 </style>
 </head>
 <body>
@@ -51,10 +53,10 @@ h1{font:750 clamp(36px,5vw,56px)/1.05 Inter,"Helvetica Neue",Arial,sans-serif;le
 </div></header>
 <main class="wrap">
 <div class="kicker">Peptide quality documentation</div><h1>Peptide COA Reports &amp; Batch Documentation</h1>
-<p class="intro">Browse peptide COA reports and research-use sample documentation, including product names, sample identifiers, batch or lot numbers and analysis dates. The original certificate images are hosted on erpbiopeptides.com and open in the on-site viewer.</p>
+<p class="intro">Browse peptide COA reports and research-use sample documentation, including product names, sample identifiers, batch or lot numbers and analysis dates. Certificate images open in the on-site viewer, and original PDFs open in a new tab on erpbiopeptides.com.</p>
 <div class="notice"><strong>Important report note:</strong> Each certificate applies only to the specific sample and batch printed on that report. It does not certify other batches or guarantee current inventory. Check the product, sample ID, batch, analysis date and laboratory verification details before relying on a report. Historical reports are not a substitute for current batch-specific documentation.</div>
-<div class="tools"><input id="search" type="search" placeholder="Search product, sample or batch…" aria-label="Search COA reports"><select id="category" aria-label="Filter report type"><option value="all">All report types</option><option value="erp">ERP sample reports</option><option value="community">Third-party / community report</option></select></div>
-<h2 class="group-title">ERP sample reports</h2>
+<div class="tools"><input id="search" type="search" placeholder="Search product, sample or indexed batch…" aria-label="Search COA reports"><select id="category" aria-label="Filter report type"><option value="all">All report types</option><option value="erp">ERP sample reports</option><option value="pdf">PDF certificates</option><option value="community">Third-party / community report</option></select></div>
+<h2 class="group-title" id="erpHeading">ERP sample reports</h2>
 <div class="grid" id="erpGrid">
 <article class="card" data-type="erp" data-search="reta retatrutide rt20 635966 task 81056"><div class="preview"><img loading="lazy" src="assets/coa/erp-reta-rt20.png" alt="Reta RT20 test report"></div><span class="tag">ERP sample report</span><h2>Reta / Retatrutide</h2><div class="meta">Sample: ERP RT20 · Batch: 635966</div><div class="meta">Task #81056 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('Reta / Retatrutide — ERP RT20','assets/coa/erp-reta-rt20.png')">View report</button></article>
 <article class="card" data-type="erp" data-search="mots-c mots 40 635966 task 81070"><div class="preview"><img loading="lazy" src="assets/coa/erp-mots-c-40.png" alt="MOTS-C test report"></div><span class="tag">ERP sample report</span><h2>MOTS-C</h2><div class="meta">Sample: ERP MOTS-40 · Batch: 635966</div><div class="meta">Task #81070 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('MOTS-C — ERP MOTS-40','assets/coa/erp-mots-c-40.png')">View report</button></article>
@@ -66,19 +68,55 @@ h1{font:750 clamp(36px,5vw,56px)/1.05 Inter,"Helvetica Neue",Arial,sans-serif;le
 <article class="card" data-type="erp" data-search="tirzepatide tirz t60 635966 task 81062"><div class="preview"><img loading="lazy" src="assets/coa/erp-tirzepatide-t60.png" alt="Tirzepatide T60 test report"></div><span class="tag">ERP sample report</span><h2>Tirzepatide</h2><div class="meta">Sample: ERP T60 · Batch: 635966</div><div class="meta">Task #81062 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('Tirzepatide — ERP T60','assets/coa/erp-tirzepatide-t60.png')">View report</button></article>
 <article class="card" data-type="erp" data-search="reta retatrutide rt10 635966 task 81055"><div class="preview"><img loading="lazy" src="assets/coa/erp-reta-rt10.png" alt="Reta RT10 test report"></div><span class="tag">ERP sample report</span><h2>Reta / Retatrutide</h2><div class="meta">Sample: ERP RT10 · Batch: 635966</div><div class="meta">Task #81055 · Analysis: 01 Oct 2025</div><button class="btn" onclick="showReport('Reta / Retatrutide — ERP RT10','assets/coa/erp-reta-rt10.png')">View report</button></article>
 </div>
+<h2 class="group-title" id="pdfHeading">PDF certificates</h2>
+<div class="grid" id="pdfGrid">
+<article class="card pdf-card" data-type="pdf" data-search="5-amino 1mq"><span class="tag">PDF certificate</span><h2>5-Amino 1MQ</h2><a class="btn" href="assets/coa/pdf/5-amino-1mq-coa.pdf" target="_blank" rel="noopener" aria-label="Open 5-Amino 1MQ PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="ace-031"><span class="tag">PDF certificate</span><h2>ACE-031</h2><a class="btn" href="assets/coa/pdf/ace-031-coa.pdf" target="_blank" rel="noopener" aria-label="Open ACE-031 PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="acth(1-39)"><span class="tag">PDF certificate</span><h2>ACTH(1-39)</h2><a class="btn" href="assets/coa/pdf/acth-1-39-coa.pdf" target="_blank" rel="noopener" aria-label="Open ACTH(1-39) PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="aod9604"><span class="tag">PDF certificate</span><h2>AOD9604</h2><a class="btn" href="assets/coa/pdf/aod9604-coa.pdf" target="_blank" rel="noopener" aria-label="Open AOD9604 PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="ara290"><span class="tag">PDF certificate</span><h2>ARA290</h2><a class="btn" href="assets/coa/pdf/ara290-coa.pdf" target="_blank" rel="noopener" aria-label="Open ARA290 PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="aciar"><span class="tag">PDF certificate</span><h2>Aciar</h2><a class="btn" href="assets/coa/pdf/aciar-coa.pdf" target="_blank" rel="noopener" aria-label="Open Aciar PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="adipotide"><span class="tag">PDF certificate</span><h2>Adipotide</h2><a class="btn" href="assets/coa/pdf/adipotide-coa.pdf" target="_blank" rel="noopener" aria-label="Open Adipotide PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="b7-33"><span class="tag">PDF certificate</span><h2>B7-33</h2><a class="btn" href="assets/coa/pdf/b7-33-coa.pdf" target="_blank" rel="noopener" aria-label="Open B7-33 PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="bpc 157"><span class="tag">PDF certificate</span><h2>BPC 157</h2><a class="btn" href="assets/coa/pdf/bpc-157-coa.pdf" target="_blank" rel="noopener" aria-label="Open BPC 157 PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="cjc-1295 with dac"><span class="tag">PDF certificate</span><h2>CJC-1295 With DAC</h2><a class="btn" href="assets/coa/pdf/cjc-1295-with-dac-coa.pdf" target="_blank" rel="noopener" aria-label="Open CJC-1295 With DAC PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="cjc-1295 without dac"><span class="tag">PDF certificate</span><h2>CJC-1295 Without DAC</h2><a class="btn" href="assets/coa/pdf/cjc-1295-without-dac-coa.pdf" target="_blank" rel="noopener" aria-label="Open CJC-1295 Without DAC PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="cagrilintide"><span class="tag">PDF certificate</span><h2>Cagrilintide</h2><a class="btn" href="assets/coa/pdf/cagrilintide-coa.pdf" target="_blank" rel="noopener" aria-label="Open Cagrilintide PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="dsip"><span class="tag">PDF certificate</span><h2>DSIP</h2><a class="btn" href="assets/coa/pdf/dsip-coa.pdf" target="_blank" rel="noopener" aria-label="Open DSIP PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="dilhexa"><span class="tag">PDF certificate</span><h2>Dilhexa</h2><a class="btn" href="assets/coa/pdf/dilhexa-coa.pdf" target="_blank" rel="noopener" aria-label="Open Dilhexa PDF in a new tab">Open PDF ↗</a></article>
+<article class="card pdf-card" data-type="pdf" data-search="dermorphin"><span class="tag">PDF certificate</span><h2>Dermorphin</h2><a class="btn" href="assets/coa/pdf/dermorphin-coa.pdf" target="_blank" rel="noopener" aria-label="Open Dermorphin PDF in a new tab">Open PDF ↗</a></article>
+</div>
 <h2 class="group-title" id="communityHeading">Third-party / community report</h2>
 <div class="grid" id="communityGrid">
 <article class="card community" data-type="community" data-search="tesamorelin tesa prime peptides 2082025tm"><div class="preview"><img loading="lazy" src="assets/coa/third-party-tesamorelin-prime.png" alt="Tesamorelin report submitted under Prime Peptides"></div><span class="tag">Third-party report · Prime Peptides</span><h2>Tesamorelin 10mg</h2><div class="meta">Client: Prime Peptides · Sample: Tesamorelin 10mg</div><div class="meta">Batch: 2082025TM · Analysis: 18 Mar 2025</div><button class="btn" onclick="showReport('Third-party report — Tesamorelin 10mg (Prime Peptides)','assets/coa/third-party-tesamorelin-prime.png')">View report</button></article>
 </div>
 <div class="empty" id="empty">No matching reports found.</div>
-<p class="meta" style="margin-top:24px">The source testing library lists four pages of entries, including repeated links to identical certificate images. This library currently contains the 10 distinct report files identified from those pages. Additional reports can be added when further original certificates are available. The Tesamorelin report is separated because its certificate names Prime Peptides as the client and is not an ERP sample report.</p>
+<p class="meta" style="margin-top:24px">The library contains 25 documents. For batch identifiers, dates and issuer information on PDF certificates, refer to the original document. The Tesamorelin report names Prime Peptides as the client.</p>
 </main>
 <footer><div class="wrap">© 2026 ERP Bio Peptides · Research use only. Not for human or veterinary consumption or clinical use.</div></footer>
 <div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-label="COA report viewer" onclick="if(event.target===this)hideReport()"><div class="modal-inner"><div class="modal-bar"><strong id="reportTitle">COA Report</strong><button onclick="hideReport()">Close ×</button></div><img id="reportImage" alt="Selected certificate of analysis"></div></div>
 <script>
 function showReport(title,src){document.getElementById('reportTitle').textContent=title;document.getElementById('reportImage').src=src;document.getElementById('reportModal').classList.add('open');document.body.style.overflow='hidden'}
 function hideReport(){document.getElementById('reportModal').classList.remove('open');document.getElementById('reportImage').src='';document.body.style.overflow=''}
-function filterReports(){const q=document.getElementById('search').value.toLowerCase().trim(),type=document.getElementById('category').value;let shown=0;document.querySelectorAll('.card').forEach(card=>{const ok=(type==='all'||card.dataset.type===type)&&(!q||card.dataset.search.includes(q));card.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block';document.getElementById('erpGrid').style.display=(type==='community')?'none':'grid';document.getElementById('communityGrid').style.display=(type==='erp')?'none':'grid';document.getElementById('communityHeading').style.display=(type==='erp')?'none':''}
+function filterReports() {
+  const query = document.getElementById('search').value.toLowerCase().trim().replace(/[^a-z0-9]/g, '');
+  const type = document.getElementById('category').value;
+  let total = 0;
+  for (const group of ['erp', 'pdf', 'community']) {
+    const grid = document.getElementById(group + 'Grid');
+    let visible = 0;
+    for (const card of grid.querySelectorAll('.card')) {
+      const matches = (type === 'all' || type === group) && card.dataset.search.replace(/[^a-z0-9]/g, '').includes(query);
+      card.hidden = !matches;
+      card.style.display = matches ? '' : 'none';
+      visible += Number(matches);
+    }
+    grid.style.display = visible ? '' : 'none';
+    document.getElementById(group + 'Heading').hidden = !visible;
+    total += visible;
+  }
+  document.getElementById('empty').style.display = total ? 'none' : 'block';
+}
 document.getElementById('search').addEventListener('input',filterReports);document.getElementById('category').addEventListener('change',filterReports);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideReport()});
 </script>
