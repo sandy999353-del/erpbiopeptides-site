@@ -171,9 +171,9 @@ body.enquiry-in-view .wa-float{visibility:hidden}
       <p class="enquiry-location">Guangdong, China</p>
     </div>
     <div class="enquiry-content">
-      <h3>Prepare an email enquiry</h3>
-      <p id="enquiry-note">Fill out the form, then send the draft from your email app. Fields marked * are required.</p>
-      <form class="formgrid" aria-describedby="enquiry-note" onsubmit="event.preventDefault();const f=new FormData(this);const s=encodeURIComponent('Website business enquiry — ERP Bio Peptides');const b=encodeURIComponent('Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\nCompany: '+f.get('company')+'\nBusiness type: '+f.get('business_type')+'\nCountry: '+f.get('country')+'\nRequested material: '+f.get('material')+'\nEnquiry type: '+f.get('type')+'\nEstimated requirement: '+f.get('volume')+'\nMessage: '+f.get('message'));window.location.href='mailto:sales@erpbiopeptides.com?subject='+s+'&body='+b;document.getElementById('formmsg').textContent='Your email app should open with the enquiry details. Please send the prepared email to complete your enquiry.';">
+      <h3>Send a business enquiry</h3>
+      <p id="enquiry-note">Fill out the form and click Send enquiry. Fields marked * are required.</p>
+      <form class="formgrid" aria-describedby="enquiry-note" method="post" data-enquiry><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field"><label for="enquiry-name">Full name *</label><input id="enquiry-name" required name="name" autocomplete="name" placeholder="Your name"></div>
         <div class="field"><label for="enquiry-email">Business email *</label><input id="enquiry-email" required type="email" name="email" autocomplete="email" placeholder="name@company.com"></div>
         <div class="field"><label for="enquiry-company">Company / organisation</label><input id="enquiry-company" name="company" autocomplete="organization" placeholder="Company name"></div>
@@ -189,8 +189,8 @@ body.enquiry-in-view .wa-float{visibility:hidden}
           </div>
         </details>
         <div class="field full enquiry-submit">
-          <button class="btn" type="submit">Open email draft <span aria-hidden="true">→</span></button>
-          <p id="formmsg" aria-live="polite"></p>
+          <button class="btn" type="submit" disabled>Send enquiry <span aria-hidden="true">→</span></button>
+          <p id="formmsg" role="status" data-enquiry-status></p><p class="enquiry-policy">We use FormSubmit to deliver your enquiry and use your details to reply.</p>
           <p class="enquiry-policy">For research and institutional enquiries only. Products are not intended for human or veterinary consumption, diagnosis, treatment or clinical use.</p>
         </div>
       </form>
@@ -207,4 +207,4 @@ if ('IntersectionObserver' in window) {
   observer.observe(enquiry);
 }
 </script>
-</body></html>
+<script src="assets/enquiry.js" defer></script></body></html>
