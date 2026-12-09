@@ -337,6 +337,11 @@ function enquiryDetails(card) {
 }
 search.addEventListener('input', filterCatalog);
 category.addEventListener('change', filterCatalog);
+const initialCatalogQuery = new URLSearchParams(location.search).get('q');
+if (initialCatalogQuery) {
+  search.value = initialCatalogQuery.slice(0, 120);
+  filterCatalog();
+}
 for (const card of cards) {
   const select = card.querySelector('.sku');
   const link = card.querySelector('.product-enquire');

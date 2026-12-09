@@ -162,6 +162,11 @@ function filterReports() {
   document.getElementById('empty').style.display = total ? 'none' : 'block';
 }
 document.getElementById('search').addEventListener('input',filterReports);document.getElementById('category').addEventListener('change',filterReports);
+const initialReportQuery = new URLSearchParams(location.search).get('q');
+if (initialReportQuery) {
+  document.getElementById('search').value = initialReportQuery.slice(0, 120);
+  filterReports();
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideReport()});
 </script>
 </body></html>
