@@ -45,13 +45,13 @@ h1{font:750 clamp(36px,5vw,56px)/1.05 Inter,"Helvetica Neue",Arial,sans-serif;le
 
 .pdf-card .btn{align-self:flex-start;margin-top:auto}.pdf-card{min-height:142px}
 </style>
-</head>
+<link rel="icon" href="assets/brandmark.svg" type="image/svg+xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://erpbiopeptides.com/"},{"@type":"ListItem","position":2,"name":"COA library","item":"https://erpbiopeptides.com/coa.html"}]}</script></head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="index.html"><svg class="brandmark" viewBox="0 0 64 64" role="img" aria-label="ERP geometric monogram"><path d="M32 3.8 56.5 18v28L32 60.2 7.5 46V18L32 3.8Z" fill="#10263d"/><path d="M42 19H25a7 7 0 0 0-7 7v12a7 7 0 0 0 7 7h17M18 32h22" fill="none" stroke="#f2f7f8" stroke-width="3.3" stroke-linecap="square"/><path d="M42 45h5" stroke="#57c2b4" stroke-width="3.5" stroke-linecap="round"/><circle cx="47" cy="45" r="2.7" fill="#57c2b4"/></svg><span>ERP BIOPEPTIDES<small>RESEARCH PEPTIDE SUPPLY</small></span></a>
 <a class="btn" href="index.html#enquiry">B2B Business enquiry</a>
 </div></header>
-<main class="wrap">
+<nav aria-label="Breadcrumb" style="padding:12px 0;font-size:14px"><div class="wrap"><a href="./">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">COA library</span></div></nav><main class="wrap">
 <div class="kicker">Peptide quality documentation</div><h1>Peptide COA Library</h1>
 <p class="intro">Browse peptide Certificates of Analysis (COAs) and research-use sample reports, including product names, sample identifiers, batch or lot numbers and analysis dates. Certificate images open in the on-site viewer, and original PDFs open in a new tab on erpbiopeptides.com.</p>
 <div class="notice"><strong>Important report note:</strong> Each certificate applies only to the specific sample and batch printed on that report. It does not certify other batches or guarantee current inventory. Check the product, sample ID, batch, analysis date and laboratory verification details before relying on a report. Historical reports are not a substitute for current batch-specific documentation.</div>
@@ -136,8 +136,8 @@ h1{font:750 clamp(36px,5vw,56px)/1.05 Inter,"Helvetica Neue",Arial,sans-serif;le
 <div class="empty" id="empty">No matching reports found.</div>
 <p class="meta" style="margin-top:24px">The library contains 68 documents. For batch identifiers, dates and issuer information on PDF certificates, refer to the original document. The Tesamorelin report names Prime Peptides as the client.</p>
 <p><a href="blog.html" style="text-decoration:underline">Read the COA and procurement guides</a></p>
-</main>
-<footer><div class="wrap">© 2026 ERP Bio Peptides · Research use only. Not for human or veterinary consumption or clinical use.</div></footer>
+<p><a href="procurement-guide.html">How to request a lot-specific COA</a></p></main>
+<footer><div class="wrap">© 2026 ERP Bio Peptides · Research use only. Not for human or veterinary consumption or clinical use.</div><div class="wrap" style="margin-top:14px;font-size:13px"><a href="about.html">About ERP Bio Peptides</a> · <a href="procurement-guide.html">Procurement guide</a> · <a href="enquiry-data.html">Enquiry data notice</a></div></footer>
 <div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-label="COA report viewer" onclick="if(event.target===this)hideReport()"><div class="modal-inner"><div class="modal-bar"><strong id="reportTitle">COA Report</strong><button onclick="hideReport()">Close ×</button></div><img id="reportImage" alt="Selected certificate of analysis"></div></div>
 <script>
 function showReport(title,src){document.getElementById('reportTitle').textContent=title;document.getElementById('reportImage').src=src;document.getElementById('reportModal').classList.add('open');document.body.style.overflow='hidden'}

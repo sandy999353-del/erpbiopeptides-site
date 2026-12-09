@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://erpbiopeptides.com/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://erpbiopeptides.com/products.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://erpbiopeptides.com/wholesale.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://erpbiopeptides.com/quality.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://erpbiopeptides.com/contact.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://erpbiopeptides.com/coa.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://erpbiopeptides.com/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://erpbiopeptides.com/products.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://erpbiopeptides.com/wholesale.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://erpbiopeptides.com/quality.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://erpbiopeptides.com/contact.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://erpbiopeptides.com/coa.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://erpbiopeptides.com/retatrutide-coa.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://erpbiopeptides.com/tirzepatide-sku-and-coa.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://erpbiopeptides.com/bpc-157-ghk-cu-coa-checklist.html</loc><lastmod>2026-12-10</lastmod></url>
@@ -16,4 +16,7 @@
   <url><loc>https://erpbiopeptides.com/tesamorelin-coa-report-guide.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://erpbiopeptides.com/oxytocin-acetate-coa-guide.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://erpbiopeptides.com/sermorelin-acetate-coa-guide.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://erpbiopeptides.com/about.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://erpbiopeptides.com/procurement-guide.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://erpbiopeptides.com/enquiry-data.html</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>
