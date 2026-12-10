@@ -157,6 +157,135 @@ body.enquiry-in-view .wa-float{visibility:hidden}
 .featured-card{display:grid;align-content:start;gap:9px;background:#fff;border:1px solid #d5e4ee;border-radius:10px;padding:20px}.featured-card h3{margin:0;color:#0b2d5c}.featured-card a{font-size:14px}
 .report-shortcut{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px;border:1px solid #d5e4ee;border-radius:9px;color:#0b2d5c}.report-shortcut:hover{background:#eaf5fa}.report-shortcut span{color:#086784;font-size:14px}
 @media(max-width:760px){.hero .wrap.hero-layout{grid-template-columns:1fr}.showcase-vial{width:min(320px,100%)}}
+
+/* ===== ERP BIOPEPTIDES premium homepage refresh ===== */
+:root{--navy:#0B2D5C;--teal:#079FC5;--ink:#142b43;--muted:#61758a;--line:#dce8f0;--paper:#f3f8fb}
+html{scroll-padding-top:108px}
+body{background:#fff;color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+.top{background:#071b35;color:#d7e7f2;letter-spacing:.17em}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(7,31,64,.055)}
+.nav{height:88px}
+.brand{font-size:19px;letter-spacing:.075em;color:var(--navy)}
+.brandmark{width:54px;height:54px}
+.brandcopy small{color:#64839a;letter-spacing:.24em}
+.links{gap:clamp(12px,1.6vw,24px);font-size:12px;font-weight:700}
+.links a{position:relative;padding:9px 0;transition:color .2s ease}
+.links a:hover,.links a:focus-visible{color:var(--teal)}
+.nav>div .wa-inline{font-size:12px;text-decoration:none;color:var(--navy)}
+.btn{background:var(--navy);border-color:var(--navy);border-radius:5px;box-shadow:0 7px 18px rgba(11,45,92,.12);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.btn:hover{background:#086784;border-color:#086784;transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,45,92,.18)}
+.hero{isolation:isolate;min-height:590px;background:radial-gradient(ellipse at 78% 20%,rgba(7,159,197,.25),transparent 32%),linear-gradient(115deg,#061a35 0%,#0b2d5c 58%,#104d70 100%);position:relative}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.24;background-image:linear-gradient(rgba(163,223,239,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(163,223,239,.12) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(90deg,black,transparent 92%)}
+.hero:after{content:"";position:absolute;z-index:-1;width:520px;height:520px;border:1px solid rgba(147,220,238,.17);border-radius:50%;right:-130px;top:-210px;box-shadow:0 0 0 42px rgba(147,220,238,.035),0 0 0 92px rgba(147,220,238,.025)}
+.hero .wrap.hero-layout{max-width:1240px;min-height:590px;grid-template-columns:minmax(0,1.18fr) minmax(280px,.72fr);gap:clamp(34px,6vw,90px);padding:78px 0 82px}
+.hero-copy{max-width:720px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#9ce4f4;background:rgba(7,159,197,.12);border:1px solid rgba(156,228,244,.25);padding:9px 13px;border-radius:99px;font-size:10px;letter-spacing:.17em}
+.hero .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#079FC5;box-shadow:0 0 0 4px rgba(7,159,197,.18)}
+.hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;letter-spacing:-.06em;font-weight:760;margin:25px 0 20px;max-width:760px}
+.hero h1 span{color:#8edcf0}
+.hero p{font-size:16px;line-height:1.85;color:#d8e7f2;max-width:590px}
+.hero-actions{margin-top:30px;gap:22px}
+.hero .btn{background:#079FC5;border-color:#079FC5;color:#061e38;padding:15px 21px}
+.hero .btn:hover{background:#8edcf0;border-color:#8edcf0}
+.hero-link{color:#eef8fc}
+.showcase-vial{width:min(100%,410px);justify-self:end;border:1px solid rgba(255,255,255,.6);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.27);background:#fff;transform:translateY(4px);transition:transform .35s ease,box-shadow .35s ease}
+.showcase-vial:hover{transform:translateY(-5px);box-shadow:0 38px 90px rgba(0,0,0,.32)}
+.showcase-vial img{padding:14px;background:linear-gradient(145deg,#fff,#f1f7fa)}
+.showcase-vial figcaption{padding:16px 20px;font-size:13px;color:var(--navy)}
+.showcase-vial figcaption strong{font-size:15px;letter-spacing:.01em}
+.showcase-vial figcaption a{font-weight:750;color:#08789a}
+.stats{background:#fff;border-bottom:1px solid var(--line);padding:0}
+.stats>.stats-grid{max-width:1160px;padding:22px 0;gap:12px}
+.stats-grid>div{padding:16px 18px;border:1px solid #e2edf3;border-radius:9px;background:linear-gradient(145deg,#fff,#f7fbfd)}
+.stats strong{font-size:13px;color:var(--navy);letter-spacing:.01em}
+.stats span{display:block;margin-top:4px;font-size:11px;color:#647c91}
+section{padding:clamp(58px,7vw,88px) 0}
+.heading{margin-bottom:30px}
+.heading h2{font-size:clamp(29px,3.8vw,43px);line-height:1.1;font-weight:750;letter-spacing:-.05em;color:var(--navy)}
+.heading p{font-size:14px;line-height:1.85;max-width:680px}
+.kicker{color:#087da0;font-size:10px;letter-spacing:.19em}
+.home-routes{background:#f7fafc}
+.route-card{position:relative;min-height:205px;border:1px solid #dce9f0;border-radius:12px;padding:27px;background:linear-gradient(150deg,#fff,#f8fbfd);box-shadow:0 8px 24px rgba(11,45,92,.035);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.route-card:before{content:"";display:block;width:34px;height:3px;background:#079FC5;border-radius:4px;margin-bottom:20px}
+.route-card:hover{transform:translateY(-4px);border-color:#a8d8e6;box-shadow:0 18px 36px rgba(11,45,92,.09)}
+.route-card h3,.tile h3{font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--navy)}
+.route-card p{font-size:13px;line-height:1.8}
+.route-card>a{display:inline-block;margin-top:9px;color:#087da0;font-size:12px;font-weight:800}
+.home-products{background:#edf6fa}
+.home-section-head{align-items:end}
+.home-section-head .heading{margin-bottom:0}
+.featured-card{position:relative;min-height:152px;border:1px solid #d8e7ef;border-radius:11px;padding:21px 22px;background:#fff;box-shadow:0 7px 20px rgba(11,45,92,.035);transition:transform .22s ease,box-shadow .22s ease}
+.featured-card:before{content:"";position:absolute;right:17px;top:17px;width:9px;height:9px;border-radius:50%;background:#079FC5;box-shadow:0 0 0 5px #e5f5fa}
+.featured-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(11,45,92,.09)}
+.featured-card h3{font-size:18px;font-weight:750;margin:2px 28px 18px 0}
+.featured-card a{font-size:12px;font-weight:700;text-decoration:none}
+.featured-card a:first-of-type{color:#087da0}
+.featured-card a+a{display:block;margin-top:9px;color:#73879a;font-size:11px}
+.home-quality{background:#fff}
+.home-quality .quality{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.report-shortcut{align-items:center;padding:18px;border:1px solid #dce8ef;border-radius:9px;background:#fbfdfe;transition:background .2s ease,border-color .2s ease}
+.report-shortcut:hover{background:#edf7fb;border-color:#a9d9e7}
+.report-shortcut strong{font-size:13px;color:var(--navy)}
+.report-shortcut span{font-size:11px;font-weight:750;color:#087da0}
+#b2b .tile,#research-sourcing .tile,#procurement-process .tile,#research-faq .tile{border:1px solid #dce8ef;border-radius:10px;box-shadow:0 8px 22px rgba(11,45,92,.035)}
+#b2b .tile{border-top:3px solid #079FC5}
+#procurement-process .tile{padding:24px}
+#network .warehouses{border-radius:10px;overflow:hidden;border-color:#dce8ef}
+#network .warehouse{background:#fbfdfe}
+#company{background:#f7fafc}
+.enquiry-card{border-radius:16px;box-shadow:0 22px 60px rgba(11,45,92,.11);border-color:#d5e5ee}
+.enquiry-contact{background:radial-gradient(ellipse at 100% 0%,#14658b,transparent 58%),linear-gradient(145deg,#0b2d5c,#071b35)}
+.enquiry-contact h2{font-weight:760;letter-spacing:-.055em}
+.enquiry-channels a{border-radius:9px}
+.enquiry-content h3{font-weight:750}
+#enquiry input,#enquiry select,#enquiry textarea{border-radius:7px;transition:border-color .2s ease,box-shadow .2s ease}
+#enquiry input:focus,#enquiry select:focus,#enquiry textarea:focus{outline:0;border-color:#079FC5;box-shadow:0 0 0 3px rgba(7,159,197,.13)}
+.enquiry-submit .btn{background:#0b2d5c;border-radius:8px;padding:14px 19px}
+footer{background:#06172d}
+footer .brand{color:#fff}
+.copy{color:#9aafc1}
+.wa-float{background:#146c42;box-shadow:0 10px 28px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.25)}
+:focus-visible{outline:3px solid #079FC5;outline-offset:4px}
+@media(max-width:900px){
+ .nav{height:auto;min-height:82px;gap:12px}
+ .links{gap:11px;font-size:11px}
+ .nav>div{gap:8px!important}
+ .nav>div .wa-inline{display:none}
+ .hero .wrap.hero-layout{grid-template-columns:minmax(0,1fr) minmax(230px,.72fr);gap:26px}
+ .home-quality .quality{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ header{position:sticky}
+ .nav{padding:10px 0 0}
+ .nav>.links{display:flex;order:3;width:100%;overflow-x:auto;gap:21px;padding:8px 0 12px;white-space:nowrap;scrollbar-width:none}
+ .nav>.links::-webkit-scrollbar{display:none}
+ .nav>div .btn{padding:10px 12px;font-size:9px}
+ .hero{min-height:unset}
+ .hero .wrap.hero-layout{min-height:unset;grid-template-columns:1fr;padding:58px 0 50px;gap:30px}
+ .hero h1{font-size:clamp(39px,9vw,56px)}
+ .showcase-vial{justify-self:start;width:min(310px,100%)}
+ .stats>.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-section-head{align-items:flex-start}
+}
+@media(max-width:520px){
+ .top{font-size:9px;letter-spacing:.1em}
+ .nav .brand{font-size:14px;gap:7px}
+ .nav .brandmark{width:40px;height:40px}
+ .nav .brand small{font-size:7px;letter-spacing:.13em}
+ .nav>div .btn{padding:9px 10px;font-size:8px;letter-spacing:.06em}
+ .hero .wrap.hero-layout{padding:48px 0 42px}
+ .hero h1{font-size:clamp(35px,9vw,46px)}
+ .hero p{font-size:14px}
+ .hero-actions{gap:14px}
+ .hero-actions .btn{padding:12px 13px;font-size:9px}
+ .stats>.stats-grid{gap:8px}
+ .stats-grid>div{padding:13px}
+ .home-quality .quality{grid-template-columns:1fr}
+ .home-section-head>.btn{white-space:nowrap}
+ .enquiry-card{width:calc(100% - 28px);border-radius:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style><link rel="icon" href="assets/brandmark.svg" type="image/svg+xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://erpbiopeptides.com/#organization","name":"ERP Bio Peptides","url":"https://erpbiopeptides.com/","logo":"https://erpbiopeptides.com/assets/brandmark.svg","email":"sales@erpbiopeptides.com","address":{"@type":"PostalAddress","addressRegion":"Guangdong","addressCountry":"CN"}},{"@type":"WebSite","@id":"https://erpbiopeptides.com/#website","name":"ERP Bio Peptides","url":"https://erpbiopeptides.com/","inLanguage":"en","publisher":{"@id":"https://erpbiopeptides.com/#organization"}}]}</script></head><body>
 <div class="top"><div class="wrap">Guangdong, China　 |　 B2B INFORMATION &amp; DOCUMENTATION</div></div>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="ERP Bio Peptides home"><svg class="brandmark" viewBox="0 0 64 64" role="img" aria-label="ERP geometric monogram"><path d="M32 3.8 56.5 18v28L32 60.2 7.5 46V18L32 3.8Z" fill="#0B2D5C"/><path d="M42 19H25a7 7 0 0 0-7 7v12a7 7 0 0 0 7 7h17M18 32h22" fill="none" stroke="#f2f7f8" stroke-width="3.3" stroke-linecap="square"/><path d="M42 45h5" stroke="#079FC5" stroke-width="3.5" stroke-linecap="round"/><circle cx="47" cy="45" r="2.7" fill="#079FC5"/></svg><span class="brandcopy">ERP BIOPEPTIDES<small>RESEARCH PEPTIDE SUPPLY</small></span></a><nav class="links" aria-label="Main navigation"><a href="blog.html">Blog</a><a href="products.html">Product catalog</a><a href="wholesale.html">B2B / Wholesale</a><a href="coa.html">COA / Testing</a><a href="quality.html">Quality</a><a href="contact.html">Contact</a></nav><div style="display:flex;gap:10px;align-items:center"><a class="wa-inline" href="https://wa.me/85296044961" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="#enquiry">Start an enquiry</a></div></div></header>
