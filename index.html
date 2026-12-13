@@ -325,8 +325,13 @@ footer .brand{color:#fff}
 .home-coa-photo figcaption a{color:#086784;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.home-coa-layout{grid-template-columns:1fr}.home-coa-photo{width:min(100%,480px)}}
 </style><style>
-.showcase-vial.hero-microscope{width:min(100%,445px);border-color:#77a9c6;background:#0a2441}
-.showcase-vial.hero-microscope img{padding:0;aspect-ratio:1119/700;object-fit:cover;background:#0a2441}
+/* Keep the lab panorama at its original ratio inside a wider hero frame. */
+.hero .wrap.hero-layout{grid-template-columns:minmax(0,1fr)}
+.showcase-vial.hero-microscope{width:100%;justify-self:stretch;border-color:#77a9c6;background:#0a2441}
+.showcase-vial.hero-microscope img{padding:0;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:#0a2441}
+@media(min-width:1050px){
+ .hero .wrap.hero-layout{width:min(1560px,calc(100% - 64px));max-width:none;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(28px,3vw,54px)}
+}
 .showcase-vial.hero-microscope figcaption{border-top-color:#6c9db653;padding:10px 14px;color:#e3f0f7;font-size:12px;line-height:1.4}
 .home-coa-photo.coa-product-photo{width:min(100%,340px);justify-self:end;background:#fff}
 .home-coa-photo.coa-product-photo img{aspect-ratio:1;object-fit:contain}
