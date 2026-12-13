@@ -333,12 +333,14 @@ footer .brand{color:#fff}
 @media(min-width:1050px){
  .hero .wrap.hero-layout{width:min(1720px,calc(100% - 64px));max-width:none;grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-areas:"eyebrow ." "title lab" "intro lab" "actions lab";column-gap:clamp(24px,2.5vw,48px);row-gap:0;align-items:start;align-content:center}
  .hero .hero-copy{display:contents}
+ .hero .wrap.hero-layout{--hero-side-inset:clamp(36px,4.2vw,76px)}
+ .hero .hero-copy>*{position:relative;inset-inline-start:var(--hero-side-inset)}
  .hero .hero-copy>.eyebrow{grid-area:eyebrow;justify-self:start;margin-bottom:25px}
  .hero .hero-copy>h1{grid-area:title;margin-top:0;font-size:clamp(40px,4.3vw,72px)}
  .hero h1 .hero-desktop-break{display:initial}
  .hero .hero-copy>p{grid-area:intro}
  .hero .hero-copy>.hero-actions{grid-area:actions}
- .hero .showcase-vial.hero-microscope{grid-area:lab;align-self:start;justify-self:end;width:68%;transform:none}
+ .hero .showcase-vial.hero-microscope{grid-area:lab;align-self:start;justify-self:end;width:68%;position:relative;inset-inline-end:var(--hero-side-inset);transform:none}
 }
 @media(min-width:1280px){
  .hero .wrap.hero-layout{grid-template-columns:minmax(0,34fr) minmax(0,66fr)}
