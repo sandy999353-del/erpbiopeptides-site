@@ -407,8 +407,8 @@ footer .brand{color:#fff}
         <div class="field"><label for="enquiry-name">Full name *</label><input id="enquiry-name" required name="name" autocomplete="name" placeholder="Your name"></div>
         <div class="field"><label for="enquiry-email">Business email *</label><input id="enquiry-email" required type="email" name="email" autocomplete="email" placeholder="name@company.com"></div>
         <div class="field"><label for="enquiry-company">Company / organisation</label><input id="enquiry-company" name="company" autocomplete="organization" placeholder="Company name"></div>
-        <div class="field"><label for="enquiry-type">Enquiry type</label><select id="enquiry-type" name="type"><option>Product information</option><option>Bulk / wholesale enquiry</option><option>Custom label and packaging enquiry</option><option>Quality documentation / COA</option><option>Shipping and fulfilment</option><option>Other business enquiry</option></select></div>
-        <div class="field full"><label for="enquiry-message">Message *</label><textarea id="enquiry-message" required name="message" placeholder="Tell us about your organisation and the information you would like to request."></textarea></div>
+        <div class="field"><label for="enquiry-type">Enquiry type</label><select id="enquiry-type" name="type"><option>Product information</option><option>Bulk / wholesale enquiry</option><option data-packaging>Custom label and packaging enquiry</option><option>Quality documentation / COA</option><option>Shipping and fulfilment</option><option>Other business enquiry</option></select></div>
+        <div class="field full"><label for="enquiry-message">Message *</label><textarea id="enquiry-message" aria-describedby="packaging-enquiry-note" required name="message" placeholder="Tell us about your organisation and the information you would like to request."></textarea><p id="packaging-enquiry-note" class="enquiry-policy" hidden>Describe your label or box requirements and any artwork you already have. This form does not accept attachments. Wait for our team to confirm how to share artwork files.</p></div>
         <details class="field full enquiry-details">
           <summary>Add procurement details <span>(optional)</span></summary>
           <div class="enquiry-detail-fields">
@@ -436,5 +436,19 @@ if ('IntersectionObserver' in window) {
   });
   observer.observe(enquiry);
 }
+</script>
+<script>
+(() => {
+  const type = document.getElementById('enquiry-type');
+  const option = type.querySelector('[data-packaging]');
+  const hint = document.getElementById('packaging-enquiry-note');
+  const sync = () => { hint.hidden = type.value !== option.value; };
+  if (location.hash === '#enquiry' && new URLSearchParams(location.search).get('enquiry') === 'packaging') {
+    type.value = option.value;
+  }
+  type.addEventListener('change', sync);
+  window.addEventListener('pageshow', sync);
+  sync();
+})();
 </script>
 <script src="assets/enquiry.js" defer></script></body></html>
